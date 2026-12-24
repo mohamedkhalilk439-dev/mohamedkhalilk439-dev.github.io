@@ -1,0 +1,66 @@
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Khalil</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#041826;color:white}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,20,40,.5),#041826),url('https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=1200') center/cover}
+.hero h1{font-size:55px;margin:10px 0;text-shadow:0 0 25px #4fc3f7}
+.btn{margin-top:25px;background:white;color:#041826;padding:12px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
+section{padding:70px 25px;max-width:800px;margin:auto}
+.card{background:#0a2d45;padding:25px;border-radius:20px;margin-top:15px;line-height:1.9}
+.hidden{opacity:0;transform:translateY(50px);transition:1s}
+.show{opacity:1;transform:translateY(0)}
+input,textarea{width:100%;padding:14px;margin:8px 0;border:0;border-radius:12px;background:#0a2d45;color:white}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#4fc3f7;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="hero">
+<p>welcome to website,</p>
+<h1>MOHAMED</h1>
+<h2>محمد خليل.. كيان مش مجرد اسم</h2>
+<a class="btn" href="#about">اعرف عني أكتر</a>
+</div>
+
+<section id="about" class="hidden">
+<h3>شخصيتي هي البصمة.</h3>
+<div class="card">أنا محمد خليل، بحب البرمجة والتكنولوجيا، وده أول موقع شخصي أعمله بنفسي.</div>
+</section>
+
+<section class="hidden">
+<h3>جزء من رحلتي.</h3>
+<div class="card">💻 بتعلم برمجة وتكنولوجيا المعلومات</div>
+<div class="card">🌐 بعمل مواقع بـ HTML و CSS</div>
+<div class="card">🚀 هدفي أبقى مطور مواقع محترف</div>
+  <div class="card">🚀 عاوز دعم بسيط منك</div>
+</section>
+
+<section class="hidden">
+<h3>عندك فكرة؟ خلينا نتكلم.</h3>
+<input id="name" placeholder="اسمك">
+<input id="phone" placeholder="رقم موبايلك">
+<textarea id="msg" placeholder="اكتب رسالتك"></textarea>
+<button onclick="sendWhats()">ابعت</button>
+</section>
+
+<script>
+let items=document.querySelectorAll('.hidden');
+let observer=new IntersectionObserver(e=>{
+e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')})
+});
+items.forEach(i=>observer.observe(i));
+
+function sendWhats(){
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let msg=document.getElementById('msg').value;
+let text='اسمي: '+name+'%0Aرقمي: '+phone+'%0Aرسالتي: '+msg;
+window.open('https://wa.me/201044672278?text='+text);
+}
+</script>
+</body>
+</html>
